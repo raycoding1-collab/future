@@ -3,7 +3,7 @@
    Needs Playwright (with Chromium) and ffmpeg with libx264. */
 const { chromium } = require('playwright'), fs = require('fs'), os = require('os'), path = require('path'), { execFileSync, spawn } = require('child_process');
 const [workers, W, H, FPS] = [4, 1280, 720, 24].map((d, i) => +process.argv[2 + i] || d), root = path.join(__dirname, '..'), out = path.join(root, 'one-zoom-to-2031.mp4');
-// the light denoise removes the film grain, which would otherwise make the file five times larger
+// the light denoise removes the film grain, which would otherwise double the file size
 const tmp = fs.mkdtempSync(path.join(process.env.RENDER_TMP || os.tmpdir(), 'zoom-'));
 const open = async () => { const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); const p = await b.newPage({ viewport: { width: W, height: H } }); await p.addInitScript(() => { window.CAPTURE = 1; }); await p.goto('file://' + path.join(root, 'index.html')); await p.addStyleTag({ content: '#bar,#go{display:none!important}' }); await p.evaluate(() => document.fonts.ready.then(() => FILM.size())); return [b, p]; };
 (async () => {
