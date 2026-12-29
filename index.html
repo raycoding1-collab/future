@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One zoom to 2031</title>
+<meta name="claude:search" content="A two and a half minute animated 3D film about what AI could do by the end of 2031. The viewer presses play and one continuous zoom runs from a molecule out to the Earth, in the manner of Powers of Ten. Solid objects exist today and hand-drawn lines are forecasts. Player controls, music, and a sourced notes section. Also: AI future, AGI timeline, data film.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Jost;src:url(vendor/jost.woff2) format('woff2');font-weight:100 900;font-display:block}
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f3f3ef;color:#10131c;font:17px/1.5 Jost,Futura,'Century Gothic',sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+#film{height:100vh;height:100dvh;min-height:520px;display:flex;flex-direction:column;background:#10131c}
+#stage{position:relative;flex:1;overflow:hidden;background:#f3f3ef}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+#title{position:absolute;left:max(5vw,20px);top:50%;transform:translateY(-50%);width:min(31vw,470px)}
+#title h1{font-size:clamp(40px,5.4vw,84px);line-height:.98;font-weight:700;letter-spacing:-.02em}
+#title>p{font-size:clamp(17px,1.45vw,22px);line-height:1.4;margin-top:1em}
+.key{display:grid;gap:8px;margin:1.3em 0 1.6em;font-weight:500}.key span{display:flex;align-items:center;gap:12px}
+i.solid,i.line,i.no{flex:none;width:18px;height:18px;border-radius:4px;border:2.5px solid currentColor}i.solid{background:currentColor}i.line{border-style:dashed}i.no{border:0;background:linear-gradient(currentColor,currentColor) center/100% 3px no-repeat}
+#go{font:600 19px Jost,sans-serif;height:54px;padding:0 28px 0 22px;border:0;border-radius:27px;background:#c93a27;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:12px}
+#go::before{content:"";border:9px solid transparent;border-left:14px solid #fff;border-right:0}#go:hover{background:#a92d1c}
+#caps,#labs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cap{position:absolute;left:max(4vw,20px);top:50%;transform:translateY(-50%);width:min(29.5vw,520px);color:#fbf8f0;opacity:0;visibility:hidden}
+.dk{color:#10131c}
+.scale{font-size:clamp(16px,1.25vw,22px);line-height:1.1;font-weight:500}.scale b{display:block;font-size:clamp(40px,4.4vw,78px);font-weight:300;letter-spacing:-.03em;margin-bottom:2px}.scale sup,button sup{font-size:.55em;line-height:0;vertical-align:.75em}
+.cap h2{font-size:clamp(28px,2.75vw,50px);line-height:1.04;text-wrap:balance;font-weight:700;letter-spacing:-.015em;margin:.55em 0 .7em}
+.r{display:flex;gap:13px;font-size:clamp(15.5px,1.22vw,22px);line-height:1.36;margin-top:.85em}.r i{margin-top:.12em}.r b{display:block;font-weight:700}.r em{font-style:normal;font-weight:600;margin-left:.6em;padding:.02em .55em .08em;border:1.5px solid;border-radius:1em;font-size:.86em}
+#fin>p{font-size:clamp(17px,1.35vw,24px)}
+.lab{position:absolute;left:0;top:0;font-weight:600;font-size:clamp(13px,calc(var(--u)*.0185),24px);line-height:1.16;color:#fbf8f0;opacity:0;white-space:nowrap}.lab.dk{color:#10131c}
+.lab{translate:12px -50%}.lab.up{translate:-50% -100%;text-align:center}.lab.down{translate:-50% 0;text-align:center}.lab.left{translate:-100% -50%;text-align:right}.lab b{font-weight:700;font-size:1.22em}.lab small{display:block;font-size:max(13px,.86em);font-weight:500}
+#bar{display:flex;align-items:center;gap:4px;height:56px;padding:0 max(10px,1.4vw);color:#fbf8f0}
+#bar button{width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;border-radius:10px;padding:0;display:grid;place-items:center}#bar button:hover{background:#2a2f3e}#bar svg{width:24px;height:24px;fill:currentColor}
+#play .b,#play.pause .a,#snd.off .w{display:none}#play.pause .b{display:block}
+#clock{font-variant-numeric:tabular-nums;font-size:15px;padding:0 8px;white-space:nowrap}
+#seek{flex:1;height:44px;appearance:none;-webkit-appearance:none;background:none;cursor:pointer;margin:0 6px}
+#seek::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,transparent var(--p,0%),#10131c99 var(--p,0%)),var(--track)}#seek::-moz-range-track{height:10px;border-radius:5px;background:var(--track)}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-5px;border-radius:50%;background:#fbf8f0;border:0}#seek::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fbf8f0;border:0}
+:focus-visible{outline:3px solid #f3b61f;outline-offset:2px}
+.nogl #title .key,.nogl #go{display:none}.err{display:none}.nogl .err{display:block}
+.tall #title{top:auto;bottom:20px;transform:none;width:auto;right:20px}.tall #title h1{font-size:clamp(38px,11vw,64px)}.tall .key{margin:1em 0 1.1em}.tall #title>p{margin-top:.6em}
+#fin h2{max-width:9.5em}.tall #fin h2{max-width:none}.tall .side.br small{display:none}
+.r span,#fin>p,#title>p{text-wrap:pretty}
+.tall .cap{top:49.5%;transform:none;left:20px;right:20px;width:auto;max-width:640px}.tall .scale b{display:inline;font-size:30px;font-weight:400}.tall .cap h2{font-size:clamp(25px,6.6vw,38px);margin:.25em 0 .35em}.tall .r{font-size:clamp(15px,2.3vw,19px);line-height:1.3;margin-top:.6em}
+@media(max-width:560px){#prev,#next,#full{display:none!important}}
+@media(max-height:700px) and (min-width:640px){.scale b{font-size:34px}.cap h2{font-size:26px;margin:.4em 0 .5em}.r{font-size:15px;margin-top:.6em}}
+main{padding:clamp(40px,6vw,88px) max(5vw,20px)}main>*{max-width:1180px;margin-inline:auto}
+main h2,main h3{text-wrap:balance}main p{text-wrap:pretty}
+main h2{font-size:clamp(32px,4vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.015em}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 48px;margin:24px auto 48px}
+article{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);background:#fff}
+article button{font:500 18px/1.2 Jost,sans-serif;text-align:left;border:0;background:var(--g);color:var(--f);padding:26px 24px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start}article button:hover span{text-decoration:underline}article button b{font-size:46px;font-weight:300;letter-spacing:-.03em;line-height:1.1}
+article>div{padding:26px clamp(18px,3vw,40px) 28px}article h3{font-size:25px;line-height:1.15;font-weight:700}.odds{font-weight:600;margin:4px 0 10px}article div p{max-width:68ch}
+article ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px}article a{color:#10131c;text-underline-offset:3px;display:inline-block;padding:4px 0}
+@media(max-width:700px){article{grid-template-columns:minmax(0,1fr)}article button{flex-direction:row;align-items:baseline;gap:14px;padding:14px 20px}article button b{font-size:34px}}
+</style>
+</head>
+<body>
+<div id="film">
+  <div id="stage">
+    <canvas id="c" role="img" aria-label="Animated film: a continuous zoom from a molecule to the Earth showing what AI does today and may do by 2031. The full text and sources are below."></canvas>
+    <div id="labs" aria-hidden="true"></div>
+    <div id="caps"></div>
+    <div id="title">
+      <h1>One zoom to 2031</h1>
+      <p>What AI might be able to do five years from now, from a single molecule out to the whole Earth.</p>
+      <div class="key"><span><i class="solid"></i>Solid things exist today</span><span><i class="line"></i>Drawn lines are forecasts</span></div>
+      <p class="err">This film needs WebGL 2, which this browser has turned off. The full text and sources are below.</p>
+      <button id="go">Play the film</button>
+    </div>
+  </div>
+  <div id="bar">
+    <button id="play" aria-label="Play"><svg class="a" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg><svg class="b" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+    <button id="prev" aria-label="Previous part"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="next" aria-label="Next part"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button>
+    <input id="seek" type="range" min="0" max="153.6" step="0.05" value="0" aria-label="Position in the film">
+    <span id="clock">0:00 / 2:33</span>
+    <button id="snd" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="w" d="M15.5 8.2v7.6a4.5 4.5 0 000-7.6zM15.5 3.6v2.2a7 7 0 010 12.4v2.2a9 9 0 000-16.8z"/></svg></button>
+    <button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 4h6v2.5H6.5V10H4zM14 4h6v6h-2.500V6.500H14zM4 14h2.500v3.500H10V20H4zM17.500 14H20v6h-6v-2.500h3.500z"/></svg></button>
+  </div>
+</div>
+<main>
+  <h2>How each claim holds up</h2>
+  <div class="how">
+    <p>Figures were gathered by web search in late December 2026, reading search extracts of these pages rather than every full report, so open the link before you quote one. Where a number comes from the company that sells the product, the notes say so.</p>
+    <p><b>Likely</b> means it extends something already working. <b>Plausible</b> means it needs one more thing to go right. <b>Uncertain</b> means experts are split. <b>Open</b> means nobody has good grounds for a date. These four labels are this film’s own judgement.</p>
+  </div>
+  <div id="notes"></div>
+</main>
+<script src="vendor/three.min.js"></script>
+<script src="js/content.js"></script>
+<script src="js/land.js"></script>
+<script src="js/lib.js"></script>
+<script src="js/scenes-a.js"></script>
+<script src="js/scenes-b.js"></script>
+<script src="js/sound.js"></script>
+<script>
+/* scrub bar coloured like the worlds it passes through; ring labels on the title */
+{ const c = F.scenes.map(s => s.bg), T0 = 3.6, D = 14, N = T0 + 9 * D + 24, st = [`#f3f3ef 0 ${T0 / N * 100}%`];
+  c.forEach((x, i) => st.push(`${x === '#10131c' ? '#3a4157' : x} ${(T0 + i * D) / N * 100}% ${(T0 + (i + 1) * D + (i === 9 ? 10 : 0)) / N * 100}%`));
+  document.getElementById('seek').style.setProperty('--track', `linear-gradient(90deg,${st})`); }
+</script>
+<script src="js/film.js"></script>
+</body>
+</html>
