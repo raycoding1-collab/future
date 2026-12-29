@@ -178,6 +178,6 @@ F.scenes.push({ id: 'home', bg: C.pink, anchor: v(-1.05, 2.3, -.1), a: .19, make
       arms[0][0].rotation.set(lerp(Math.sin(ph) * .4 * go, .1, give), 0, -.08); arms[0][1].rotation.x = -.35; arms[1][0].rotation.set(lerp(-.35, -1.05, reach), 0, .06); arms[1][1].rotation.x = lerp(-1.25, -.42, reach);
       head.rotation.set(reach * .3 + Math.sin(s * 1.3) * .03, Math.sin(s * .8) * .12, 0); bot.updateMatrixWorld(true); const hand = arms[1][1].localToWorld(v(0, -.36, .07)), rest = v(-.62, .83, .06), rel = ss(10.1, 10.5, s); cup.position.copy(hand).lerp(rest, rel); cup.visible = s > 5; if (s < 5) return parts.forEach((d, i) => d.draw(ss(3.4 + i * .06, 4.5 + i * .06, s))); parts.forEach(d => d.draw(1)); per.children[1].rotation.y = 0; },
     shot: s => ({ t: v(-.15, 1.18, -.3), d: 9.6 - s * .06, az: lerp(.62, .4, ss(0, 14, s)), el: .24 }),
-    labels: [{ p: () => bot.position.clone().add(v(.1, -.12, .35)), h: 'Drawn, because it isn’t normal yet', at: 4.8, to: 13, cls: 'down dark' }] };
+    labels: [{ p: () => bot.position.clone().add(v(.1, -.12, .35)), h: 'Drawn, because it isn’t normal yet', at: 7.4, to: 13, cls: 'down dark' }] };
 } });
 })();
